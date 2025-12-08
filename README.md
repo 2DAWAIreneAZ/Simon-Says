@@ -15,6 +15,7 @@ Dentro de `index.html` añado un botón `START` para que sea el jugador el que e
 Para realizar la lógica que comprueba si se va realizando bien la secuencia previamente mostrada, he decidido crear una lista `playerList` dentro de la lógica del juego. A esta lista, se le sacará el primer elemento mediante el método `shift`y se guardará en una variable, la cual se comparará con el botón clickado. Esto da pie a 2 posibilidades: si ha fallado y si era el último elemento que quedaba en la lista. 
 
 **Falla:** manda una alerta que avisa de que ha fallado, tras quitarla, vuelve a iniciarse el juego. En caso contrario, el jugador puede seguir realizando la secuencia.
+
 **El último elemento:** incrementa la lista de secuencia con un nuevo elemento (un color más) y se copia dentro de la lista del jugador mediante un `Array.from()`.
 
 # Dificultades
