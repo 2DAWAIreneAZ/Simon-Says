@@ -1,5 +1,3 @@
-import { verify } from "./game.js";
-
 export const UI = {
     status : {
 				OFF : 0,
@@ -7,24 +5,16 @@ export const UI = {
     },
 
     listButtons: [],
-		playerList: [],
     list: [],
     busy: false,
-
-		start() {
-			UI.playerList = [];
-			UI.list = [];
-		},
+		action: null, 
+		actionStart: null, 
 
     init(configButtons, startButton) {
 				startButton.id = document.getElementById(startButton.id);
 				startButton.id.addEventListener('click', () => {
-					if(!UI.busy) {
-						UI.start();
-						let element = Math.floor(Math.random()*4);
-						UI.addList(element);
-						UI.play();
-					}
+					UI.list = [];
+					UI.actionStart();
 				});
 
         UI.listButtons = configButtons;
@@ -32,22 +22,31 @@ export const UI = {
 					item.id = document.getElementById(item.id);
 
 					item.id.addEventListener('click', () => {
-						if(!UI.busy) verify(item.id.dataset.position);
+						UI.action(item.id.dataset.position);
 					});
+
 				});
     },
 
 		// Añade el elemento (item) que le paso al final de la secuencia (list) existente
-		addList: (element) => {
+		addItem: (element) => {
 				UI.list.push(element);
-				// Tras añadir el último elemento a la lista, copio toda la secuencia en la lista del jugador
-				UI.playerList = Array.from(UI.list);
-				console.log(UI.list);
+				// Tras añadir el último elemento a la lista, copio toda la secuencia en la lista del jugador que se encuentra en SimonGame
+				return Array.from(UI.list);
 		},
 
     isBusy: () => {
         return UI.busy;
     },
+
+		// Un callback
+		setAction: (action) => {
+				UI.action = action;
+		},
+
+		setActionStart: (actionStart) => {
+			UI.actionStart = actionStart;
+		},
 
     play: async () => {
         UI.busy = true;
