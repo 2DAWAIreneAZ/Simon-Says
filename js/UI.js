@@ -1,3 +1,5 @@
+import { animate } from 'animejs';
+
 export const UI = {
     status : {
 				OFF : 0,
@@ -22,6 +24,11 @@ export const UI = {
 					item.id = document.getElementById(item.id);
 
 					item.id.addEventListener('click', () => {
+						animate('#' + item.id.id, {
+							'background-color': colorOn,
+							filter: 'blur(5px)',
+						});
+
 						UI.action(item.id.dataset.position);
 					});
 
