@@ -3,34 +3,73 @@ body {
 	background-color: rgba(0, 0, 0, 0.363);
 }
 
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
 .casilla {
-	width: 200px;
-	height: 200px;
+	width: 400px;
+	height: 400px;
 	cursor: pointer;
+	border: 5px solid rgba(53, 53, 53, 1);
 }
 
 #pulsador0 {
+	border-top-left-radius: 100%;
 	background-color: rgb(255, 149, 149);
 }
 
 #pulsador1 {
+	border-top-right-radius: 100%;
 	background-color: rgb(149, 149, 255);
 }
 
 #pulsador2 {
+	border-bottom-left-radius: 100%;
+
 	background-color: rgb(149, 255, 149);
 }
 
 #pulsador3 {
+	border-bottom-right-radius: 100%;
 	background-color: rgb(255, 255, 149);
 }
 
 #start {
-	height: 100px;
-	width: 100px;
-	background-color: black;
-	color: white;
+	height: 240px;
+	width: 240px;
+	background-color: white;
+	color: black;
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	position: absolute;
+	border-radius: 50%;
+	font-size: 3rem;
+
+	border: 10px solid rgba(53, 53, 53, 1);
 }
+
+.game {
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	position: relative;
+}
+
+.bottom-row, .top-row {
+	display: flex;
+	flex-direction: row;
+	margin: 0 auto;
+}
+
+#start:hover {
+	letter-spacing: 5px;
+	transition: .5s;
+}
+
+
