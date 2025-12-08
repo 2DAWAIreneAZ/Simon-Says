@@ -1,3 +1,4 @@
+import { animate, stagger, splitText } from './../libs/anime.esm.min.js';
 import { UI } from "./UI.js";
 
 export class SimonGame {
@@ -31,6 +32,21 @@ export class SimonGame {
 	// Cuando se pulsa al botón "START", mientras no esté ocupado realizando la secuencia, es posible reiniciar el juego 
 	start() {
 		if(!UI.busy) {
+			const { chars } = splitText('#start', { words: false, chars: true });
+
+			animate(chars, {
+				// Property keyframes
+				y: [
+					{ to: '-2.75rem', ease: 'outExpo', duration: 600 },
+					{ to: 0, ease: 'outBounce', duration: 800, delay: 100 }
+				],
+				rotate: {
+					from: '-1turn',
+					delay: 0
+				},
+				ease: 'inOutCirc',
+			});
+
 			UI.list = [];
 			this.incrementSequence();
 		}
