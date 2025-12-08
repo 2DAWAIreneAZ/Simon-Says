@@ -12,13 +12,13 @@ Dentro de `index.html` he añadido un botón `START` para que sea el jugador el 
 
 ### Lógica de secuencia
 
-Para realizar la lógica que comprueba si se está realizando bien la secuencia previamente mostrada, he decidido crear una lista `playerList` dentro de la lógica del juego. A esta lista, se le sacará el primer elemento mediante el método `shift`y se guardará en una variable. Esto hará que se vacíe mientras que comparara con el botón clickado, dando pie a 2 posibilidades: si ha fallado y si era el último elemento que quedaba en la lista. 
+Para realizar la lógica que comprueba si se está realizando bien la secuencia previamente mostrada, he decidido crear una lista `playerList` dentro de la lógica del juego. A esta lista, se le sacará el primer elemento mediante el método `shift`y se guardará en una variable. Esto hará que se vacíe mientras que se compara con el botón clickado, dando pie a 2 posibilidades: si ha fallado y si era el último elemento que quedaba en la lista. 
 
 - **Falla:** manda una alerta que avisa de que ha fallado, tras quitarla, vuelve a iniciarse el juego. En caso contrario, el jugador puede seguir realizando la secuencia.
 
 - **El último elemento:** incrementa la lista de secuencia con un nuevo elemento (un color más) y se copia dentro de la lista del jugador mediante un `Array.from()`.
 
-Todo esto puede realizarse debido a la propiedad `action`. Esta se encarga de recoger la función correspondiente, sin importar qué, para pasarla al control de la interfaz (`UI.js`) y que la ejecute. Para que no haya problemas, debe inicializarse en el constructor de `SimonGame.js`, teniendo cuidado de que no pierda el contexto. En mi caso, como tengo el botón `START`, necesito tener tanto la dicha como `actionStart`, puesto que le pasa la función de `Start` que se encuentra en `SimonGame.js`.
+Todo esto puede realizarse debido a la propiedad `action`. Esta se encarga de recoger la función correspondiente, sin importar a dónde pertenezca, para pasarla al control de la interfaz (`UI.js`) y que la ejecute. Para que no haya problemas, debe inicializarse en el constructor de `SimonGame.js`, teniendo cuidado de que no pierda el contexto, es decir, a lo que se le pase hay que añadir un `.bind(this)`. En mi caso, como tengo el botón `START`, necesito tener tanto la dicha como `actionStart`, puesto que le pasa la función de `start` que se encuentra en `SimonGame.js`.
 
 # Dificultades
 
