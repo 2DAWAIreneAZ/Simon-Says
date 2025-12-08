@@ -24,7 +24,7 @@ Todo esto puede realizarse debido a la propiedad `action`. Esta se encarga de re
 
 No he conseguido realizar el feedback de los botones cuando son pulsados. He intentnado hacerlo tanto con `CSS` como con la librería de `anime.min.js`. 
 
-- Con `CSS`: he intentado utilizar tanto `filter: blur();`. Me di cuenta del error ya que parece que es exclusivo para fotos, por tanto lo intenté con `filter: brightness();` y no resultó.
+- Con `CSS`: he intentado utilizar tanto `filter: blur();`. Me di cuenta del error ya que parece que es exclusivo para fotos, por tanto lo intenté con `filter: brightness();` y no resultó. También intenté realizarlo con la pseudoclase `:active`, dando el mismo resultado que lo anterior.
 
 - Con `anime.min.js`: utilizaba nuevamente `filter: blur();` y aunque lo cambiara al que debería ser el correcto, tampoco funcionó.
 
