@@ -17,14 +17,15 @@ export class SimonGame {
 		let correctButton = this.playerList.shift();
 		
 		if(correctButton != clickedButton) {
+			// Lógica de perder
 			window.alert("Has perdido");
 			this.start();
-			return;
+		} else if (this.playerList.length == 0) {
+			// Lógica de pasar nivel 
+			this.incrementSequence();
 		}
 
-		// En el if anterior se comprueba si se ha clickado en el botón correcto
-		// Al no haber perdido, comprueba si la lista del jugador ya está vacía 
-		if(this.playerList.length == 0) this.incrementSequence();
+		
 	}
 
 	// Cuando se pulsa al botón "START", mientras no esté ocupado realizando la secuencia, es posible reiniciar el juego 
